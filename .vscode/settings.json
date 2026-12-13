@@ -1,3 +1,3 @@
 {
-  "sonarlint.analysisExcludesStandalone": "components/tiptap-*/**,hooks/use-composed-ref.ts,hooks/use-cursor-visibility.ts,hooks/use-element-rect.ts,hooks/use-is-breakpoint.ts,hooks/use-menu-navigation.ts,hooks/use-throttled-callback.ts,hooks/use-tiptap-editor.ts,hooks/use-unmount.ts,hooks/use-window-size.ts,lib/tiptap-utils.ts,styles/_*.scss,scss.d.ts,worker-configuration.d.ts,dist/**,.vinext/**,.wrangler/**"
+  "sonarlint.analysisExcludesStandalone": "components/tiptap/**,worker-configuration.d.ts,dist/**,.vinext/**,.wrangler/**"
 }
