@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog-vicli-dev",
+  "compatibility_date": "2026-12-13",
+  "main": "vinext/server/fetch-handler",
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+  },
+  "routes": [{ "pattern": "blog.vicli.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blog-vicli-dev",
+      "database_id": "d49f5292-ea78-4737-8ebb-4f9989bcd498",
+    },
+  ],
+}
