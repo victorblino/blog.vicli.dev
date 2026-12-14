@@ -12,6 +12,10 @@
   },
   "routes": [{ "pattern": "blog.vicli.dev", "custom_domain": true }],
   "workers_dev": false,
+  "vars": {
+    "BETTER_AUTH_URL": "https://blog.vicli.dev",
+    "ADMIN_TWITCH_ID": "190835130",
+  },
   "d1_databases": [
     {
       "binding": "DB",
