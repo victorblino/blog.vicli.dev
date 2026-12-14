@@ -25,3 +25,7 @@
 .notice a:hover {
   text-decoration: underline;
 }
+
+.notice > button {
+  margin-top: var(--base-size-8);
+}

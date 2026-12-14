@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest",
-    "typegen": "wrangler types"
+    "typegen": "wrangler types",
+    "db:migrate": "wrangler d1 migrations apply blog-vicli-dev --local",
+    "db:seed": "wrangler d1 execute blog-vicli-dev --local --file=scripts/seed-local.sql"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -34,6 +36,7 @@
     "@tiptap/pm": "3.35.2",
     "@tiptap/react": "3.35.2",
     "@tiptap/starter-kit": "3.35.2",
+    "@tiptap/suggestion": "3.35.2",
     "@vinext/cloudflare": "1.5.1",
     "better-auth": "1.7.30",
     "class-variance-authority": "0.7.1",
@@ -44,7 +47,8 @@
     "react-dom": "19.3.1",
     "react-hotkeys-hook": "5.4.0",
     "react-server-dom-webpack": "19.3.1",
-    "vinext": "1.4.8"
+    "vinext": "1.4.8",
+    "xss": "1.0.17"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.72.2",

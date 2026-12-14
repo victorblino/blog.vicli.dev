@@ -1,15 +1,9 @@
-import type { Post } from "@/lib/posts";
+import { shortDate } from "@/lib/dates";
+import type { PostLink } from "@/lib/posts";
 import Link from "next/link";
 import styles from "./post-list.module.css";
 
-const MONTHS = "jan fev mar abr mai jun jul ago set out nov dez".split(" ");
-
-function shortDate(iso: string) {
-  const [, month, day] = iso.split("-").map(Number);
-  return `${day} ${MONTHS[month - 1]}`;
-}
-
-export function PostList({ posts }: Readonly<{ posts: Post[] }>) {
+export function PostList({ posts }: Readonly<{ posts: PostLink[] }>) {
   const years = Map.groupBy(posts, (post) => post.date.slice(0, 4));
 
   return (

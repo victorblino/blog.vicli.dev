@@ -1,0 +1,114 @@
+.prose {
+  font-family: var(--fontStack-sansSerif);
+  font-size: var(--text-body-size-large);
+  line-height: var(--base-text-lineHeight-relaxed);
+  overflow-wrap: break-word;
+}
+
+.prose > * {
+  margin: 0 0 var(--base-size-16);
+  text-wrap: pretty;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: var(--base-size-32);
+  font-size: var(--text-title-size-small);
+  font-weight: var(--base-text-weight-semibold);
+  line-height: var(--base-text-lineHeight-snug);
+}
+
+.prose h3 {
+  font-size: var(--text-body-size-large);
+}
+
+.prose h4 {
+  font-size: var(--text-body-size-medium);
+}
+
+.prose a {
+  color: var(--fgColor-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--base-size-24);
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-neutral-muted);
+  font-family: var(--fontStack-monospace);
+  font-size: 0.875em;
+}
+
+.prose pre {
+  white-space: pre;
+  padding: var(--base-size-16);
+  overflow-x: auto;
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-muted);
+  font-size: var(--text-body-size-medium);
+  line-height: var(--base-text-lineHeight-normal);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prose blockquote {
+  padding: 0 var(--base-size-16) 0 var(--base-size-20);
+  border-left: 4px solid var(--borderColor-default);
+  color: var(--fgColor-muted);
+}
+
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+}
+
+.prose figcaption {
+  margin-top: var(--base-size-8);
+  color: var(--fgColor-muted);
+  font-family: var(--fontStack-monospace);
+  font-size: var(--text-body-size-small);
+}
+
+.prose hr {
+  height: 0;
+  border: 0;
+  border-top: var(--borderWidth-thin) solid var(--borderColor-default);
+}
+
+.prose ul[data-type="taskList"] {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose li[data-type="taskItem"] {
+  display: flex;
+  gap: var(--base-size-8);
+}
+
+.prose li[data-type="taskItem"] > label {
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.prose li[data-type="taskItem"] p {
+  margin: 0;
+}
+
+.prose li > p {
+  margin: 0;
+}

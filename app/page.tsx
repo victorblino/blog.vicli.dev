@@ -1,8 +1,9 @@
 import { Notice } from "@/components/notice/notice";
 import { PostList } from "@/components/post-list/post-list";
-import { posts } from "@/lib/posts";
+import { getPosts } from "@/lib/posts";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getPosts();
   if (posts.length === 0) {
     return (
       <Notice
