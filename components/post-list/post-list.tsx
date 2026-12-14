@@ -1,7 +1,6 @@
+import type { Post } from "@/lib/posts";
 import Link from "next/link";
 import styles from "./post-list.module.css";
-
-export type Post = { slug: string; title: string; date: string };
 
 const MONTHS = "jan fev mar abr mai jun jul ago set out nov dez".split(" ");
 

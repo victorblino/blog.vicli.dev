@@ -1,5 +1,23 @@
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--base-size-16);
+}
+
+.back {
+  flex-shrink: 0;
+  color: var(--fgColor-muted);
+  font-size: var(--text-body-size-small);
+}
+
+.back:hover {
+  color: var(--fgColor-accent);
+  text-decoration: underline;
+}
+
 .crumb {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--base-size-8);
   margin: 0;
@@ -11,6 +29,8 @@
   text-decoration: underline;
 }
 .crumb strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--fgColor-default);
   font-weight: var(--base-text-weight-semibold);
 }

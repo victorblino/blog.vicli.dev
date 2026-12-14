@@ -1,20 +1,6 @@
 import { Notice } from "@/components/notice/notice";
-import { PostList, type Post } from "@/components/post-list/post-list";
-
-// shortcut: posts de exemplo até existir a query no D1, trocar quando a API de posts chegar
-const posts: Post[] = [
-  {
-    slug: "como-um-mod-do-cellbit-modera",
-    title: "Como um mod do Cellbit modera?",
-    date: "2026-12-10",
-  },
-  {
-    slug: "deadlock-match-overlay",
-    title:
-      "Deadlock Match Overlay: o quão difícil é fazer uma ferramenta de um jogo em alpha",
-    date: "2026-08-15",
-  },
-];
+import { PostList } from "@/components/post-list/post-list";
+import { posts } from "@/lib/posts";
 
 export default function Home() {
   if (posts.length === 0) {
