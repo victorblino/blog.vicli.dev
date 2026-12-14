@@ -1,3 +1,5 @@
+import "@/components/tiptap/styles/_keyframe-animations.scss";
+import "@/components/tiptap/styles/_variables.scss";
 import { SimpleEditor } from "@/components/tiptap/templates/simple/simple-editor";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";

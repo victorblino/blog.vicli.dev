@@ -1,0 +1,16 @@
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-8);
+  margin: 0;
+  font-size: var(--text-body-size-large);
+  color: var(--fgColor-muted);
+}
+.crumb a:hover {
+  color: var(--fgColor-accent);
+  text-decoration: underline;
+}
+.crumb strong {
+  color: var(--fgColor-default);
+  font-weight: var(--base-text-weight-semibold);
+}

@@ -1,0 +1,27 @@
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--base-size-8);
+  padding: var(--base-size-32) 0;
+}
+
+.notice h1 {
+  margin: 0;
+  font-size: var(--text-title-size-small);
+  font-weight: var(--base-text-weight-semibold);
+}
+
+.notice p {
+  margin: 0;
+  color: var(--fgColor-muted);
+}
+
+.notice a {
+  margin-top: var(--base-size-8);
+  color: var(--fgColor-accent);
+}
+
+.notice a:hover {
+  text-decoration: underline;
+}
