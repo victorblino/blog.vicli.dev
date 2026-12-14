@@ -11,8 +11,16 @@ export const auth = betterAuth({
       clientId: env.TWITCH_CLIENT_ID,
       clientSecret: env.TWITCH_CLIENT_SECRET,
       mapProfileToUser: (profile) => {
-        if (profile.sub !== env.ADMIN_TWITCH_ID)
-          throw new APIError("FORBIDDEN");
+        if (profile.sub !== env.ADMIN_TWITCH_ID) {
+          const query = new URLSearchParams({
+            error: "forbidden",
+            account: profile.preferred_username,
+          });
+          // O callback não converte erros daqui em redirect, então o redirect sai pelo próprio erro.
+          throw new APIError("FOUND", undefined, {
+            location: `/admin?${query}`,
+          });
+        }
         return {};
       },
     },
