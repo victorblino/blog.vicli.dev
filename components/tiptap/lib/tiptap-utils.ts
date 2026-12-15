@@ -49,7 +49,7 @@ export function isEditorShortcutEvent(
   )
 }
 
-export const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
+export const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB
 
 export const MAC_SYMBOLS: Record<string, string> = {
   mod: "⌘",
@@ -414,40 +414,38 @@ export function selectionWithinConvertibleTypes(
 }
 
 /**
- * Handles image upload with progress tracking and abort capability
- * @param file The file to upload
- * @param onProgress Optional callback for tracking upload progress
- * @param abortSignal Optional AbortSignal for cancelling the upload
- * @returns Promise resolving to the URL of the uploaded image
+ * Sends an image to /api/images (R2) and resolves with its public URL.
  */
-export const handleImageUpload = async (
+export const handleImageUpload = (
   file: File,
   onProgress?: (event: { progress: number }) => void,
   abortSignal?: AbortSignal
-): Promise<string> => {
-  // Validate file
-  if (!file) {
-    throw new Error("No file provided")
-  }
-
-  if (file.size > MAX_FILE_SIZE) {
-    throw new Error(
-      `File size exceeds maximum allowed (${MAX_FILE_SIZE / (1024 * 1024)}MB)`
-    )
-  }
-
-  // For demo/testing: Simulate upload progress. In production, replace the following code
-  // with your own upload implementation.
-  for (let progress = 0; progress <= 100; progress += 10) {
-    if (abortSignal?.aborted) {
-      throw new Error("Upload cancelled")
+): Promise<string> =>
+  new Promise((resolve, reject) => {
+    if (file.size > MAX_FILE_SIZE) {
+      reject(new Error("File too large"))
+      return
     }
-    await new Promise((resolve) => setTimeout(resolve, 500))
-    onProgress?.({ progress })
-  }
 
-  return "https://template.tiptap.dev/images/tiptap-ui-placeholder-image.jpg"
-}
+    const request = new XMLHttpRequest()
+    request.open("POST", "/api/images")
+    request.responseType = "json"
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable)
+        onProgress?.({ progress: Math.round((event.loaded / event.total) * 100) })
+    }
+    request.onload = () =>
+      request.status === 201
+        ? resolve(request.response.url)
+        : reject(new Error(`Upload failed: ${request.status}`))
+    request.onerror = () => reject(new Error("Upload failed"))
+    request.onabort = () => reject(new Error("Upload cancelled"))
+    abortSignal?.addEventListener("abort", () => request.abort())
+
+    const body = new FormData()
+    body.append("file", file)
+    request.send(body)
+  })
 
 type ProtocolOptions = {
   /**

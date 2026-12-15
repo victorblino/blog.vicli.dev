@@ -1,0 +1,48 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-size-8);
+  font-family: var(--fontStack-monospace);
+  font-size: var(--text-body-size-small);
+}
+
+.figure img {
+  margin: 0;
+}
+
+:global(.ProseMirror-selectednode).figure img {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+.alt {
+  height: var(--control-small-size);
+  padding: 0 var(--base-size-8);
+  border: var(--borderWidth-thin) solid var(--control-borderColor-rest);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--control-bgColor-rest);
+  color: var(--fgColor-default);
+  font: inherit;
+}
+
+.alt::placeholder {
+  color: var(--control-fgColor-placeholder);
+}
+
+.alt:hover {
+  border-color: var(--control-borderColor-emphasis);
+}
+
+.alt:focus {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-4);
+  margin: 0;
+  color: var(--fgColor-attention);
+}

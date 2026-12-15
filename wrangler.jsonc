@@ -23,4 +23,5 @@
       "database_id": "d49f5292-ea78-4737-8ebb-4f9989bcd498",
     },
   ],
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "admvicli" }],
 }
