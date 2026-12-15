@@ -1,0 +1,35 @@
+.dialog {
+  width: min(440px, calc(100% - 2 * var(--base-size-16)));
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadius-large);
+  background: var(--overlay-bgColor);
+  box-shadow: var(--shadow-floating-medium);
+  color: var(--fgColor-default);
+}
+
+.dialog::backdrop {
+  background: var(--overlay-backdrop-bgColor);
+}
+
+.dialog h2 {
+  margin: 0;
+  padding: var(--base-size-16);
+  font-size: var(--text-body-size-large);
+  font-weight: var(--base-text-weight-semibold);
+}
+
+.dialog p {
+  margin: 0;
+  padding: 0 var(--base-size-16) var(--base-size-16);
+  color: var(--fgColor-muted);
+  overflow-wrap: anywhere;
+}
+
+.dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--base-size-8);
+  padding: var(--base-size-16);
+  border-top: var(--borderWidth-thin) solid var(--borderColor-muted);
+}
