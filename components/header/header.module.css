@@ -34,3 +34,28 @@
   color: var(--fgColor-default);
   font-weight: var(--base-text-weight-semibold);
 }
+
+.edit {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-4);
+  margin-left: auto;
+  align-self: flex-start;
+  min-height: calc(
+    var(--text-body-size-large) * var(--base-text-lineHeight-normal)
+  );
+  color: var(--fgColor-muted);
+  font-size: var(--text-body-size-small);
+}
+
+.edit:hover {
+  color: var(--fgColor-accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-8);
+  margin-left: auto;
+  align-self: center;
+}
