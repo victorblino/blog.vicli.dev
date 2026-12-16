@@ -2,7 +2,7 @@ import { FilterXSS } from "xss";
 
 const filter = new FilterXSS({
   whiteList: {
-    p: [],
+    p: ["style"],
     br: [],
     strong: [],
     em: [],
@@ -12,9 +12,12 @@ const filter = new FilterXSS({
     pre: [],
     blockquote: [],
     hr: [],
-    h2: [],
-    h3: [],
-    h4: [],
+    h2: ["style"],
+    h3: ["style"],
+    h4: ["style"],
+    mark: [],
+    sup: [],
+    sub: [],
     ul: ["data-type"],
     ol: ["start"],
     li: ["data-type", "data-checked"],
@@ -25,6 +28,7 @@ const filter = new FilterXSS({
     figure: [],
     figcaption: [],
   },
+  css: { whiteList: { "text-align": /^(left|center|right|justify)$/ } },
   stripIgnoreTag: true,
   stripIgnoreTagBody: ["script", "style"],
 });

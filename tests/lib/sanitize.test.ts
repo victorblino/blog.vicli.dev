@@ -19,3 +19,11 @@ test("drops the upload placeholder and unknown tags but keeps their text", () =>
     "<p>a</p>b",
   );
 });
+
+test("keeps highlight, sup, sub and text alignment but no other styles", () => {
+  const html = `<p style="text-align:center;">a <mark>b</mark> x<sup>2</sup> H<sub>2</sub>O</p>`;
+  expect(sanitizeHtml(html)).toBe(html);
+  expect(
+    sanitizeHtml(`<p style="text-align: center; background: url(x)">a</p>`),
+  ).toBe(`<p style="text-align:center;">a</p>`);
+});

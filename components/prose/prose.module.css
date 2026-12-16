@@ -112,3 +112,10 @@
 .prose li > p {
   margin: 0;
 }
+
+.prose mark {
+  padding: 0 var(--base-size-2);
+  border-radius: var(--borderRadius-small);
+  background-color: var(--bgColor-attention-muted);
+  color: inherit;
+}

@@ -6,13 +6,19 @@ import {
   imageFiles,
   insertImages,
 } from "@/components/body-upload/body-upload";
+import { EditorToolbar } from "@/components/editor-toolbar/editor-toolbar";
 import prose from "@/components/prose/prose.module.css";
 import {
   SlashMenu,
   slashExtension,
   type SlashState,
 } from "@/components/slash-menu/slash-menu";
+import { FindAndReplace } from "@tiptap/extension-find-and-replace";
+import { Highlight } from "@tiptap/extension-highlight";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
+import { Subscript } from "@tiptap/extension-subscript";
+import { Superscript } from "@tiptap/extension-superscript";
+import { TextAlign } from "@tiptap/extension-text-align";
 import { Placeholder } from "@tiptap/extensions";
 import { TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
@@ -39,8 +45,13 @@ export function PostBody({
     extensions: [
       StarterKit.configure({
         heading: { levels: [2, 3, 4] },
-        link: { openOnClick: false },
+        link: { openOnClick: false, defaultProtocol: "https" },
       }),
+      Highlight,
+      Superscript,
+      Subscript,
+      TextAlign.configure({ types: ["heading", "paragraph"] }),
+      FindAndReplace,
       TaskList,
       TaskItem.configure({ nested: true }),
       BodyImageNode,
@@ -85,6 +96,7 @@ export function PostBody({
 
   return (
     <>
+      {editor && <EditorToolbar editor={editor} />}
       <EditorContent editor={editor} />
       {menu && <SlashMenu state={menu} />}
     </>
