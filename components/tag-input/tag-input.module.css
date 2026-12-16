@@ -1,0 +1,33 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--base-size-2);
+  max-width: 100%;
+  margin: 3px 0;
+  padding: 0 var(--base-size-2) 0 var(--base-size-8);
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-full);
+  color: var(--fgColor-muted);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.tag button {
+  display: inline-flex;
+  padding: 1px;
+  border: 0;
+  border-radius: var(--borderRadius-full);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tag button:hover {
+  background-color: var(--control-transparent-bgColor-hover);
+  color: var(--fgColor-default);
+}
+
+.tag button svg {
+  width: 12px;
+  height: 12px;
+}

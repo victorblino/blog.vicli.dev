@@ -1,0 +1,18 @@
+.body {
+  min-height: 12em;
+  outline: none;
+}
+
+.body :global(p.is-editor-empty:first-child)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--control-fgColor-placeholder);
+  pointer-events: none;
+}
+
+.body :global(.ProseMirror-selectednode) {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+  border-radius: var(--borderRadius-medium);
+}

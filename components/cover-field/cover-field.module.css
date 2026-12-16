@@ -1,0 +1,108 @@
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-size-8);
+}
+
+.cover {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-muted);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--base-size-8);
+  width: 100%;
+  border-style: dashed;
+  background: none;
+  color: var(--fgColor-muted);
+  font: inherit;
+  font-size: var(--text-body-size-small);
+  cursor: pointer;
+}
+
+.empty:hover {
+  border-color: var(--borderColor-emphasis);
+}
+
+.empty:focus-visible {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+.tools {
+  position: absolute;
+  top: var(--base-size-8);
+  right: var(--base-size-8);
+  display: flex;
+  gap: var(--base-size-4);
+}
+
+.tools button {
+  background-color: var(--bgColor-default);
+}
+
+.uploading img {
+  opacity: 0.5;
+}
+
+.progress {
+  position: absolute;
+  right: var(--base-size-16);
+  bottom: var(--base-size-16);
+  left: var(--base-size-16);
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--borderRadius-full);
+  background: var(--bgColor-neutral-muted);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--bgColor-accent-emphasis);
+}
+
+.failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--base-size-8);
+  aspect-ratio: 1200 / 630;
+  padding: var(--base-size-16);
+  border: var(--borderWidth-thin) solid var(--borderColor-danger-muted);
+  border-radius: var(--borderRadius-medium);
+  background: var(--bgColor-danger-muted);
+  font-size: var(--text-body-size-small);
+  text-align: center;
+}
+
+.failed p {
+  margin: 0;
+}
+
+.failed > svg {
+  color: var(--fgColor-danger);
+}
+
+.actions {
+  display: flex;
+  gap: var(--base-size-8);
+}
