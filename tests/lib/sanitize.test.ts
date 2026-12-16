@@ -27,3 +27,13 @@ test("keeps highlight, sup, sub and text alignment but no other styles", () => {
     sanitizeHtml(`<p style="text-align: center; background: url(x)">a</p>`),
   ).toBe(`<p style="text-align:center;">a</p>`);
 });
+
+test("keeps the image width as a percentage only", () => {
+  const html = `<img src="https://cdn.vicli.dev/blog/a.png" alt="a" style="width:40%;">`;
+  expect(sanitizeHtml(html)).toBe(html);
+  const unsafe = sanitizeHtml(
+    `<img src="https://cdn.vicli.dev/blog/a.png" alt="a" style="width: 900px; position: fixed">`,
+  );
+  expect(unsafe).not.toContain("900px");
+  expect(unsafe).not.toContain("position");
+});

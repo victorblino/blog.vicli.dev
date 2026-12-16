@@ -119,3 +119,8 @@
   background-color: var(--bgColor-attention-muted);
   color: inherit;
 }
+
+.prose img[style] {
+  min-width: min(100%, 240px);
+  margin-inline: auto;
+}

@@ -24,11 +24,16 @@ const filter = new FilterXSS({
     label: [],
     input: ["type", "checked", "disabled"],
     a: ["href", "title", "target", "rel"],
-    img: ["src", "alt", "title", "width", "height"],
+    img: ["src", "alt", "title", "width", "height", "style"],
     figure: [],
     figcaption: [],
   },
-  css: { whiteList: { "text-align": /^(left|center|right|justify)$/ } },
+  css: {
+    whiteList: {
+      "text-align": /^(left|center|right|justify)$/,
+      width: /^\d{1,3}%$/,
+    },
+  },
   stripIgnoreTag: true,
   stripIgnoreTagBody: ["script", "style"],
 });
