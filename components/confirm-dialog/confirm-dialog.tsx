@@ -13,6 +13,7 @@ type ConfirmDialogProps = {
   busy?: boolean;
   onConfirm: () => void;
   onClose: () => void;
+  children?: React.ReactNode;
 };
 
 export function ConfirmDialog({
@@ -23,6 +24,7 @@ export function ConfirmDialog({
   busy,
   onConfirm,
   onClose,
+  children,
 }: Readonly<ConfirmDialogProps>) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -42,6 +44,7 @@ export function ConfirmDialog({
     >
       <h2 id={`${id}-title`}>{title}</h2>
       <p id={`${id}-text`}>{text}</p>
+      {children}
       <footer>
         <Button onClick={() => ref.current?.close()}>Cancelar</Button>
         <Button

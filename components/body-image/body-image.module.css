@@ -1,9 +1,5 @@
 .figure {
-  display: flex;
-  flex-direction: column;
-  gap: var(--base-size-8);
-  font-family: var(--fontStack-monospace);
-  font-size: var(--text-body-size-small);
+  position: relative;
 }
 
 .figure img {
@@ -15,34 +11,53 @@
   outline-offset: 2px;
 }
 
-.alt {
-  height: var(--control-small-size);
+.altButton {
+  position: absolute;
+  bottom: var(--base-size-8);
+  left: var(--base-size-8);
+  display: flex;
+  align-items: center;
+  gap: var(--base-size-4);
+  height: var(--control-xsmall-size);
   padding: 0 var(--base-size-8);
+  border: 0;
+  border-radius: var(--borderRadius-medium);
+  background-color: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-family: var(--fontStack-sansSerif);
+  font-size: var(--text-body-size-small);
+  font-weight: var(--base-text-weight-semibold);
+  cursor: pointer;
+}
+
+.altButton:hover {
+  background-color: rgb(0 0 0 / 0.85);
+}
+
+.altButton:focus-visible {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+.missing {
+  color: var(--fgColor-attention);
+}
+
+.altField {
+  display: block;
+  width: calc(100% - 2 * var(--base-size-16));
+  margin: 0 var(--base-size-16) var(--base-size-16);
+  padding: var(--base-size-8);
   border: var(--borderWidth-thin) solid var(--control-borderColor-rest);
   border-radius: var(--borderRadius-medium);
   background-color: var(--control-bgColor-rest);
   color: var(--fgColor-default);
   font: inherit;
+  resize: vertical;
 }
 
-.alt::placeholder {
-  color: var(--control-fgColor-placeholder);
-}
-
-.alt:hover {
-  border-color: var(--control-borderColor-emphasis);
-}
-
-.alt:focus {
+.altField:focus {
   outline: 2px solid var(--focus-outline-color);
   outline-offset: -1px;
   border-color: transparent;
-}
-
-.hint {
-  display: flex;
-  align-items: center;
-  gap: var(--base-size-4);
-  margin: 0;
-  color: var(--fgColor-attention);
 }
