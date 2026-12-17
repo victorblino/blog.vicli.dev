@@ -18,6 +18,7 @@ const clampWidth = (percent: number) =>
   Math.round(Math.min(100, Math.max(15, percent)));
 
 function BodyImage({ node, updateAttributes }: Readonly<NodeViewProps>) {
+  const video = node.type.name === "video";
   const alt: string = node.attrs.alt ?? "";
   const [draft, setDraft] = useState<string | null>(null);
   const [liveWidth, setLiveWidth] = useState<number | null>(null);
@@ -66,17 +67,23 @@ function BodyImage({ node, updateAttributes }: Readonly<NodeViewProps>) {
       style={width ? { width: `${width}%` } : undefined}
       data-drag-handle
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- imagem do post dentro do editor */}
-      <img src={node.attrs.src} alt={alt} draggable={false} />
-      <button
-        type="button"
-        className={`${styles.overlay} ${styles.alt} ${alt ? "" : styles.missing}`}
-        title={alt || "Sem descrição"}
-        onClick={() => setDraft(alt)}
-      >
-        {!alt && <Icon name="alert" />}
-        Alt
-      </button>
+      {video ? (
+        <video src={node.attrs.src} controls preload="metadata" />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element -- imagem do post dentro do editor
+        <img src={node.attrs.src} alt={alt} draggable={false} />
+      )}
+      {!video && (
+        <button
+          type="button"
+          className={`${styles.overlay} ${styles.alt} ${alt ? "" : styles.missing}`}
+          title={alt || "Sem descrição"}
+          onClick={() => setDraft(alt)}
+        >
+          {!alt && <Icon name="alert" />}
+          Alt
+        </button>
+      )}
       {CORNERS.map((corner) => (
         <span
           key={corner}
@@ -118,25 +125,26 @@ function BodyImage({ node, updateAttributes }: Readonly<NodeViewProps>) {
   );
 }
 
+export const widthAttribute = {
+  default: null,
+  parseHTML: (element: HTMLElement) =>
+    element.style.width.endsWith("%")
+      ? clampWidth(Number.parseFloat(element.style.width))
+      : null,
+  renderHTML: ({ width }: { width?: number | null }) =>
+    width ? { style: `width: ${width}%` } : {},
+};
+
+export const bodyMediaView = () =>
+  ReactNodeViewRenderer(BodyImage, {
+    stopEvent: ({ event }) =>
+      event.target instanceof Element &&
+      event.target.closest("[data-resize], video") !== null,
+  });
+
 export const BodyImageNode = Image.extend({
   addAttributes() {
-    return {
-      ...this.parent?.(),
-      width: {
-        default: null,
-        parseHTML: (element) =>
-          element.style.width.endsWith("%")
-            ? clampWidth(Number.parseFloat(element.style.width))
-            : null,
-        renderHTML: ({ width }) => (width ? { style: `width: ${width}%` } : {}),
-      },
-    };
+    return { ...this.parent?.(), width: widthAttribute };
   },
-  addNodeView() {
-    return ReactNodeViewRenderer(BodyImage, {
-      stopEvent: ({ event }) =>
-        event.target instanceof Element &&
-        event.target.closest("[data-resize]") !== null,
-    });
-  },
+  addNodeView: bodyMediaView,
 });

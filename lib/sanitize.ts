@@ -33,7 +33,7 @@ const filter = new FilterXSS({
     input: ["type", "checked", "disabled"],
     a: ["href", "title", "target", "rel"],
     img: ["src", "alt", "title", "width", "height", "style"],
-    video: ["src", "controls", "preload", "playsinline"],
+    video: ["src", "style", "controls", "preload", "playsinline"],
     figure: [],
     figcaption: [],
     div: ["data-youtube-video", "data-twitch-video", "data-type"],

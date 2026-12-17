@@ -6,11 +6,13 @@
   margin-inline: auto;
 }
 
-.figure img {
+.figure img,
+.figure video {
   margin: 0;
 }
 
-:global(.ProseMirror-selectednode).figure img {
+:global(.ProseMirror-selectednode).figure img,
+:global(.ProseMirror-selectednode).figure video {
   outline: 2px solid var(--focus-outline-color);
   outline-offset: 2px;
 }

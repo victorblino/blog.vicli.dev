@@ -69,8 +69,7 @@
   color: var(--fgColor-muted);
 }
 
-.prose img,
-.prose video {
+.prose img {
   display: block;
   width: 100%;
   height: auto;
@@ -121,7 +120,15 @@
   color: inherit;
 }
 
-.prose img[style] {
+.prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--borderRadius-medium);
+}
+
+.prose img[style],
+.prose video[style] {
   min-width: min(100%, 240px);
   margin-inline: auto;
 }
