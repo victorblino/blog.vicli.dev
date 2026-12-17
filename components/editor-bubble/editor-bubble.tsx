@@ -24,6 +24,29 @@ const PLUGIN_KEY = "editorBubble";
 
 type ShouldShow = NonNullable<BubbleMenuProps["shouldShow"]>;
 
+const TABLE_TOOLS = [
+  {
+    label: "+ Linha",
+    title: "Adicionar linha abaixo",
+    run: (e: Editor) => chain(e).addRowAfter().run(),
+  },
+  {
+    label: "+ Coluna",
+    title: "Adicionar coluna à direita",
+    run: (e: Editor) => chain(e).addColumnAfter().run(),
+  },
+  {
+    label: "− Linha",
+    title: "Apagar linha",
+    run: (e: Editor) => chain(e).deleteRow().run(),
+  },
+  {
+    label: "− Coluna",
+    title: "Apagar coluna",
+    run: (e: Editor) => chain(e).deleteColumn().run(),
+  },
+];
+
 const withScheme = (url: string) =>
   /^([a-z][\w+.-]*:|[/#])/i.test(url) ? url : `https://${url}`;
 
@@ -58,6 +81,7 @@ export function EditorBubble({
     selector: ({ editor }) => ({
       href: editor.getAttributes("link").href as string | undefined,
       empty: editor.state.selection.empty,
+      table: editor.isActive("table"),
       marks: MARKS.map((tool) => tool.active(editor)),
     }),
   });
@@ -69,7 +93,8 @@ export function EditorBubble({
         view.hasFocus() || element.contains(document.activeElement);
       if (!focused || !editor.isEditable) return false;
       const { selection } = state;
-      if (selection.empty) return editor.isActive("link");
+      if (selection.empty)
+        return editor.isActive("link") || editor.isActive("table");
       return (
         selection instanceof TextSelection &&
         state.doc.textBetween(selection.from, selection.to).trim() !== ""
@@ -170,6 +195,32 @@ export function EditorBubble({
             onClick={() =>
               chain(editor).extendMarkRange("link").unsetLink().run()
             }
+          >
+            <Icon name="trash" />
+          </Button>
+        </>
+      )}
+      {!linking && state.empty && !state.href && state.table && (
+        <>
+          {TABLE_TOOLS.map((tool) => (
+            <Button
+              key={tool.label}
+              variant="invisible"
+              className={toolbar.tool}
+              title={tool.title}
+              onMouseDown={keepSelection}
+              onClick={() => tool.run(editor)}
+            >
+              {tool.label}
+            </Button>
+          ))}
+          <Button
+            variant="invisible"
+            className={toolbar.tool}
+            aria-label="Apagar tabela"
+            title="Apagar tabela"
+            onMouseDown={keepSelection}
+            onClick={() => chain(editor).deleteTable().run()}
           >
             <Icon name="trash" />
           </Button>

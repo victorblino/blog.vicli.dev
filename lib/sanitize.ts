@@ -1,4 +1,9 @@
-import { FilterXSS } from "xss";
+import { escapeAttrValue, FilterXSS } from "xss";
+
+const EMBED =
+  /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|www\.youtube\.com\/embed\/|player\.twitch\.tv\/\?|clips\.twitch\.tv\/embed\?)/;
+
+const LANGUAGE = /^language-[\w+-]+$/;
 
 const filter = new FilterXSS({
   whiteList: {
@@ -8,7 +13,7 @@ const filter = new FilterXSS({
     em: [],
     u: [],
     s: [],
-    code: [],
+    code: ["class"],
     pre: [],
     blockquote: [],
     hr: [],
@@ -27,6 +32,25 @@ const filter = new FilterXSS({
     img: ["src", "alt", "title", "width", "height", "style"],
     figure: [],
     figcaption: [],
+    div: ["data-youtube-video", "data-twitch-video", "data-type"],
+    iframe: [
+      "src",
+      "width",
+      "height",
+      "allow",
+      "allowfullscreen",
+      "frameborder",
+      "scrolling",
+    ],
+    details: [],
+    summary: [],
+    table: [],
+    colgroup: [],
+    col: [],
+    tbody: [],
+    tr: [],
+    th: ["colspan", "rowspan"],
+    td: ["colspan", "rowspan"],
   },
   css: {
     whiteList: {
@@ -34,8 +58,15 @@ const filter = new FilterXSS({
       width: /^\d{1,3}%$/,
     },
   },
+  onTagAttr(tag, name, value) {
+    if (tag === "iframe" && name === "src")
+      return EMBED.test(value) ? `src="${escapeAttrValue(value)}"` : "";
+    if (tag === "code" && name === "class")
+      return LANGUAGE.test(value) ? `class="${value}"` : "";
+  },
   stripIgnoreTag: true,
   stripIgnoreTagBody: ["script", "style"],
 });
 
-export const sanitizeHtml = (html: string) => filter.process(html);
+export const sanitizeHtml = (html: string) =>
+  filter.process(html).replaceAll("<div></div>", "");

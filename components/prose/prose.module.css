@@ -124,3 +124,161 @@
   min-width: min(100%, 240px);
   margin-inline: auto;
 }
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: var(--base-size-24);
+}
+
+.prose div[data-youtube-video] iframe,
+.prose div[data-twitch-video] iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--borderRadius-medium);
+  background-color: var(--bgColor-muted);
+}
+
+.prose details,
+.prose div[data-type="details"] {
+  padding: var(--base-size-8) var(--base-size-16);
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+}
+
+.prose summary {
+  cursor: pointer;
+  font-weight: var(--base-text-weight-semibold);
+}
+
+.prose details[open] > summary,
+.prose details.is-open > summary {
+  margin-bottom: var(--base-size-8);
+}
+
+.prose details > div > :last-child,
+.prose div[data-type="detailsContent"] > :last-child {
+  margin-bottom: 0;
+}
+
+.prose div[data-type="details"] {
+  display: flex;
+  gap: var(--base-size-8);
+}
+
+.prose div[data-type="details"] > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.prose div[data-type="details"] > button {
+  flex: none;
+  width: var(--base-size-16);
+  height: 1lh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fgColor-muted);
+  cursor: pointer;
+}
+
+.prose div[data-type="details"] > button::before {
+  content: "▸";
+}
+
+.prose div[data-type="details"]:global(.is-open) > button::before {
+  content: "▾";
+}
+
+.prose div[data-type="details"] summary {
+  display: block;
+}
+
+.prose div[data-type="details"]:global(.is-open) summary {
+  margin-bottom: var(--base-size-8);
+}
+
+.prose div[data-type="detailsContent"][hidden] {
+  display: none;
+}
+
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--text-body-size-medium);
+}
+
+.prose th,
+.prose td {
+  min-width: 6em;
+  padding: var(--base-size-6) var(--base-size-12);
+  border: var(--borderWidth-thin) solid var(--borderColor-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background-color: var(--bgColor-muted);
+  font-weight: var(--base-text-weight-semibold);
+}
+
+.prose th p,
+.prose td p {
+  margin: 0;
+}
+
+.prose :global(.hljs-comment),
+.prose :global(.hljs-quote) {
+  color: var(--color-prettylights-syntax-comment);
+}
+
+.prose :global(.hljs-keyword),
+.prose :global(.hljs-selector-tag),
+.prose :global(.hljs-literal),
+.prose :global(.hljs-doctag) {
+  color: var(--color-prettylights-syntax-keyword);
+}
+
+.prose :global(.hljs-string),
+.prose :global(.hljs-regexp),
+.prose :global(.hljs-addition) {
+  color: var(--color-prettylights-syntax-string);
+}
+
+.prose :global(.hljs-number),
+.prose :global(.hljs-attr),
+.prose :global(.hljs-attribute),
+.prose :global(.hljs-variable),
+.prose :global(.hljs-template-variable),
+.prose :global(.hljs-built_in),
+.prose :global(.hljs-symbol) {
+  color: var(--color-prettylights-syntax-constant);
+}
+
+.prose :global(.hljs-title),
+.prose :global(.hljs-section),
+.prose :global(.hljs-selector-class),
+.prose :global(.hljs-selector-id) {
+  color: var(--color-prettylights-syntax-entity);
+}
+
+.prose :global(.hljs-name),
+.prose :global(.hljs-tag) {
+  color: var(--color-prettylights-syntax-entity-tag);
+}
+
+.prose :global(.hljs-type),
+.prose :global(.hljs-params),
+.prose :global(.hljs-meta) {
+  color: var(--color-prettylights-syntax-variable);
+}
+
+.prose :global(.hljs-deletion) {
+  color: var(--color-prettylights-syntax-markup-deleted-text);
+}

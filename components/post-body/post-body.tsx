@@ -14,12 +14,22 @@ import {
   slashExtension,
   type SlashState,
 } from "@/components/slash-menu/slash-menu";
+import { lowlight } from "@/lib/lowlight";
+import { CodeBlockLowlight } from "@tiptap/extension-code-block-lowlight";
+import {
+  Details,
+  DetailsContent,
+  DetailsSummary,
+} from "@tiptap/extension-details";
 import { FindAndReplace } from "@tiptap/extension-find-and-replace";
 import { Highlight } from "@tiptap/extension-highlight";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
+import { TableKit } from "@tiptap/extension-table";
 import { TextAlign } from "@tiptap/extension-text-align";
+import { Twitch } from "@tiptap/extension-twitch";
+import { Youtube } from "@tiptap/extension-youtube";
 import { Placeholder } from "@tiptap/extensions";
 import { TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
@@ -47,6 +57,7 @@ export function PostBody({
     extensions: [
       StarterKit.configure({
         heading: { levels: [2, 3, 4] },
+        codeBlock: false,
         link: { openOnClick: false, defaultProtocol: "https" },
       }),
       Highlight,
@@ -54,6 +65,13 @@ export function PostBody({
       Subscript,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       FindAndReplace,
+      CodeBlockLowlight.configure({ lowlight }),
+      Details,
+      DetailsSummary,
+      DetailsContent,
+      TableKit.configure({ table: { resizable: false } }),
+      Youtube.configure({ nocookie: true }),
+      Twitch.configure({ parent: "blog.vicli.dev" }),
       TaskList,
       TaskItem.configure({ nested: true }),
       BodyImageNode,

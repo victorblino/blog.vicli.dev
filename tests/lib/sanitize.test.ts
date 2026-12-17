@@ -37,3 +37,28 @@ test("keeps the image width as a percentage only", () => {
   expect(unsafe).not.toContain("900px");
   expect(unsafe).not.toContain("position");
 });
+
+test("keeps YouTube and Twitch embeds but drops other iframes", () => {
+  const youtube = `<div data-youtube-video=""><iframe src="https://www.youtube-nocookie.com/embed/abc" width="640" height="480" allowfullscreen="true"></iframe></div>`;
+  expect(sanitizeHtml(youtube)).toContain(
+    `src="https://www.youtube-nocookie.com/embed/abc"`,
+  );
+  expect(
+    sanitizeHtml(
+      `<iframe src="https://player.twitch.tv/?channel=vicli&parent=blog.vicli.dev"></iframe>`,
+    ),
+  ).toContain(
+    `src="https://player.twitch.tv/?channel=vicli&parent=blog.vicli.dev"`,
+  );
+  expect(
+    sanitizeHtml(`<iframe src="https://evil.example/x"></iframe>`),
+  ).not.toContain("evil");
+});
+
+test("keeps code languages, details and tables", () => {
+  const html = `<pre><code class="language-js">a</code></pre><details><summary>s</summary><div data-type="detailsContent"><p>c</p></div></details><table><tbody><tr><th colspan="1" rowspan="1"><p>h</p></th></tr></tbody></table>`;
+  expect(sanitizeHtml(html)).toBe(html);
+  expect(sanitizeHtml(`<code class="x onload">a</code>`)).toBe(
+    "<code>a</code>",
+  );
+});

@@ -1,6 +1,7 @@
 import { Prose } from "@/components/prose/prose";
 import { longDate } from "@/lib/dates";
 import { readingTime } from "@/lib/drafts";
+import { renderPostHtml } from "@/lib/post-html";
 import { getPost, getPosts } from "@/lib/posts";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -23,6 +24,7 @@ export default async function PostPage({ params }: Props) {
   const post = await getPost(slug);
   if (!post) notFound();
 
+  const { html, toc } = renderPostHtml(post.html);
   const posts = await getPosts();
   const index = posts.findIndex((p) => p.slug === slug);
   const prev = posts[index + 1];
@@ -64,7 +66,19 @@ export default async function PostPage({ params }: Props) {
           </ul>
         )}
       </header>
-      <Prose html={post.html} />
+      {toc.length > 1 && (
+        <nav className={styles.toc} aria-labelledby="toc-title">
+          <h2 id="toc-title">Neste post</h2>
+          <ol>
+            {toc.map((item) => (
+              <li key={item.id} data-level={item.level}>
+                <a href={`#${item.id}`}>{item.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <Prose html={html} />
       {(prev || next) && (
         <nav className={styles.pager} aria-label="Anterior / Próximo">
           {prev && (

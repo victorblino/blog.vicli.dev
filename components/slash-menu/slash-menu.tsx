@@ -84,6 +84,29 @@ export const SLASH_COMMANDS: SlashCommand[] = [
   },
   {
     group: "Blocos",
+    label: "Vídeo do YouTube ou da Twitch",
+    icon: "video",
+    run: (c) => {
+      const src = globalThis.prompt("Link do vídeo, canal ou clip")?.trim();
+      if (!src) c.run();
+      else if (/twitch\.tv/.test(src)) c.setTwitchVideo({ src }).run();
+      else c.setYoutubeVideo({ src }).run();
+    },
+  },
+  {
+    group: "Blocos",
+    label: "Seção recolhível",
+    icon: "unfold",
+    run: (c) => c.setDetails().run(),
+  },
+  {
+    group: "Blocos",
+    label: "Tabela",
+    icon: "table",
+    run: (c) => c.insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
+  },
+  {
+    group: "Blocos",
     label: "Divisor",
     icon: "horizontalrule",
     hint: "---",
