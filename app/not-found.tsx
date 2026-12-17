@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Página não encontrada · vicli.dev",
+  title: "Página não encontrada",
 };
 
 export default function NotFound() {

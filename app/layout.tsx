@@ -1,11 +1,16 @@
 import { Header } from "@/components/header/header";
+import { SITE, siteOpenGraph } from "@/lib/site";
 import type { Metadata } from "next";
 import "./globals.css";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
-  title: "Blog · vicli.dev",
-  description: "Blog de Victor B. Lino.",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  authors: [SITE.author],
+  openGraph: { ...siteOpenGraph, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -13,7 +18,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="pt-BR"
+      lang={SITE.language}
       data-color-mode="auto"
       data-light-theme="light"
       data-dark-theme="dark"

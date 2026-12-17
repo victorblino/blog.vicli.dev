@@ -1,8 +1,9 @@
 import { Prose } from "@/components/prose/prose";
 import { longDate } from "@/lib/dates";
 import { readingTime } from "@/lib/drafts";
-import { renderPostHtml } from "@/lib/post-html";
+import { excerpt, renderPostHtml } from "@/lib/post-html";
 import { getPost, getPosts } from "@/lib/posts";
+import { absoluteUrl, jsonLd, SITE, siteOpenGraph } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,37 @@ type Props = Readonly<{ params: Promise<{ slug: string }> }>;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  return { title: post ? `${post.title} · vicli.dev` : undefined };
+  if (!post) return { robots: { index: false } };
+
+  const url = `/${post.slug}`;
+  const description = excerpt(post.html);
+  const images = post.cover && [
+    { url: absoluteUrl(post.cover.src), alt: post.cover.alt },
+  ];
+  return {
+    title: post.title,
+    description,
+    keywords: post.tags,
+    alternates: { canonical: url },
+    openGraph: {
+      ...siteOpenGraph,
+      type: "article",
+      url,
+      title: post.title,
+      description,
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      authors: [SITE.author.url],
+      tags: post.tags,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
+      images,
+    },
+  };
 }
 
 export default async function PostPage({ params }: Props) {
@@ -29,9 +60,26 @@ export default async function PostPage({ params }: Props) {
   const index = posts.findIndex((p) => p.slug === slug);
   const prev = posts[index + 1];
   const next = posts[index - 1];
+  const structuredData = jsonLd({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: excerpt(post.html),
+    image: post.cover && absoluteUrl(post.cover.src),
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    author: { "@type": "Person", ...SITE.author },
+    publisher: { "@type": "Person", ...SITE.author },
+    mainEntityOfPage: absoluteUrl(`/${post.slug}`),
+    keywords: post.tags,
+    inLanguage: SITE.language,
+  });
 
   return (
     <article className={styles.post}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structuredData }}
+      />
       {post.cover && (
         <figure className={styles.cover}>
           <Image

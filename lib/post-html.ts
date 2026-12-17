@@ -54,3 +54,17 @@ function addHeadingIds(html: string) {
 
 export const renderPostHtml = (html: string) =>
   addHeadingIds(highlightCode(html));
+
+export function excerpt(html: string, max = 155) {
+  const text = decode(
+    [...html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)]
+      .map(([, inner]) => inner.replace(/<[^<>]*>/g, ""))
+      .join(" "),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const end = cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:!?—–-]$/, "");
+  return `${end.trimEnd()}…`;
+}
