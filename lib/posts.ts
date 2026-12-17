@@ -12,9 +12,10 @@ export type Post = PostLink & {
 
 export const getPosts = cache(async () => {
   const { results } = await env.DB.prepare(
-    `select "publishedSlug" as "slug", "publishedTitle" as "title", substr("publishedAt", 1, 10) as "date"
+    `select "publishedSlug" as "slug", "publishedTitle" as "title", substr("publishedAt", 1, 10) as "date",
+       substr("updatedAt", 1, 10) as "updated"
      from "post" where "publishedSlug" is not null order by "publishedAt" desc`,
-  ).all<PostLink>();
+  ).all<PostLink & { updated: string | null }>();
   return results;
 });
 
