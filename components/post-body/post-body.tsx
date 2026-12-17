@@ -6,6 +6,7 @@ import {
   imageFiles,
   insertImages,
 } from "@/components/body-upload/body-upload";
+import { VideoNode } from "@/components/body-video/body-video";
 import { EditorBubble } from "@/components/editor-bubble/editor-bubble";
 import { EditorToolbar } from "@/components/editor-toolbar/editor-toolbar";
 import prose from "@/components/prose/prose.module.css";
@@ -75,6 +76,7 @@ export function PostBody({
       TaskList,
       TaskItem.configure({ nested: true }),
       BodyImageNode,
+      VideoNode,
       ImageUploadNode,
       Placeholder.configure({
         placeholder: "Escreva, ou digite / para comandos",

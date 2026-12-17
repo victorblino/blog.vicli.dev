@@ -3,6 +3,9 @@ import { escapeAttrValue, FilterXSS } from "xss";
 const EMBED =
   /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|www\.youtube\.com\/embed\/|player\.twitch\.tv\/\?|clips\.twitch\.tv\/embed\?)/;
 
+const OWN_MEDIA =
+  /^(https:\/\/cdn\.vicli\.dev\/blog\/|\/api\/images\/)[\w-]+\.\w+$/;
+
 const LANGUAGE = /^language-[\w+-]+$/;
 
 const filter = new FilterXSS({
@@ -30,6 +33,7 @@ const filter = new FilterXSS({
     input: ["type", "checked", "disabled"],
     a: ["href", "title", "target", "rel"],
     img: ["src", "alt", "title", "width", "height", "style"],
+    video: ["src", "controls", "preload", "playsinline"],
     figure: [],
     figcaption: [],
     div: ["data-youtube-video", "data-twitch-video", "data-type"],
@@ -61,6 +65,8 @@ const filter = new FilterXSS({
   onTagAttr(tag, name, value) {
     if (tag === "iframe" && name === "src")
       return EMBED.test(value) ? `src="${escapeAttrValue(value)}"` : "";
+    if (tag === "video" && name === "src")
+      return OWN_MEDIA.test(value) ? `src="${value}"` : "";
     if (tag === "code" && name === "class")
       return LANGUAGE.test(value) ? `class="${value}"` : "";
   },

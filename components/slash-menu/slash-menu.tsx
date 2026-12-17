@@ -75,7 +75,7 @@ export const SLASH_COMMANDS: SlashCommand[] = [
   },
   {
     group: "Blocos",
-    label: "Imagem",
+    label: "Imagem ou vídeo",
     icon: "image",
     run: (c, editor) => {
       c.run();

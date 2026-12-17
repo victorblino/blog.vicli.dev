@@ -50,6 +50,7 @@ export function isEditorShortcutEvent(
 }
 
 export const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10MB
+export const MAX_VIDEO_SIZE = 95 * 1024 * 1024
 
 export const MAC_SYMBOLS: Record<string, string> = {
   mod: "⌘",
@@ -422,7 +423,8 @@ export const handleImageUpload = (
   abortSignal?: AbortSignal
 ): Promise<string> =>
   new Promise((resolve, reject) => {
-    if (file.size > MAX_FILE_SIZE) {
+    const max = file.type.startsWith("video/") ? MAX_VIDEO_SIZE : MAX_FILE_SIZE
+    if (file.size > max) {
       reject(new Error("File too large"))
       return
     }
@@ -442,9 +444,8 @@ export const handleImageUpload = (
     request.onabort = () => reject(new Error("Upload cancelled"))
     abortSignal?.addEventListener("abort", () => request.abort())
 
-    const body = new FormData()
-    body.append("file", file)
-    request.send(body)
+    request.setRequestHeader("Content-Type", file.type)
+    request.send(file)
   })
 
 type ProtocolOptions = {

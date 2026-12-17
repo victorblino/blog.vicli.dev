@@ -62,3 +62,15 @@ test("keeps code languages, details and tables", () => {
     "<code>a</code>",
   );
 });
+
+test("keeps videos hosted on the blog only", () => {
+  const html = `<video src="https://cdn.vicli.dev/blog/a-1.mp4" controls="" preload="metadata" playsinline=""></video>`;
+  expect(sanitizeHtml(html)).toBe(
+    `<video src="https://cdn.vicli.dev/blog/a-1.mp4" controls preload="metadata" playsinline></video>`,
+  );
+  expect(
+    sanitizeHtml(
+      `<video src="https://evil.example/a.mp4" onplay="x()"></video>`,
+    ),
+  ).not.toMatch(/evil|onplay/);
+});

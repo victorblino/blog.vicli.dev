@@ -7,9 +7,15 @@ const EXTENSIONS: Record<string, string> = {
   "image/gif": "gif",
   "image/webp": "webp",
   "image/avif": "avif",
+  "video/mp4": "mp4",
+  "video/webm": "webm",
+  "video/quicktime": "mov",
+  "video/ogg": "ogv",
 };
 
-const MAX_SIZE = 10 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+// A Cloudflare recusa requisições acima de 100 MB nos planos Free e Pro.
+const MAX_VIDEO_SIZE = 95 * 1024 * 1024;
 
 // O R2 do dev é simulado e não chega ao CDN; a rota [name] serve os arquivos dele.
 const publicUrl = (name: string) =>
@@ -21,17 +27,19 @@ export async function POST(request: Request) {
   const denied = await denyNonAdmin(request);
   if (denied) return denied;
 
-  const file = (await request.formData().catch(() => null))?.get("file");
-  if (!(file instanceof File)) return new Response(null, { status: 400 });
-
-  const extension = EXTENSIONS[file.type];
+  const type = request.headers.get("content-type") ?? "";
+  const extension = EXTENSIONS[type];
   if (!extension) return new Response(null, { status: 415 });
-  if (file.size > MAX_SIZE) return new Response(null, { status: 413 });
+
+  const size = Number(request.headers.get("content-length"));
+  if (!size || !request.body) return new Response(null, { status: 411 });
+  const max = type.startsWith("video/") ? MAX_VIDEO_SIZE : MAX_IMAGE_SIZE;
+  if (size > max) return new Response(null, { status: 413 });
 
   const name = `${crypto.randomUUID()}.${extension}`;
-  await env.IMAGES.put(`blog/${name}`, file, {
+  await env.IMAGES.put(`blog/${name}`, request.body, {
     httpMetadata: {
-      contentType: file.type,
+      contentType: type,
       cacheControl: "public, max-age=31536000, immutable",
     },
   });

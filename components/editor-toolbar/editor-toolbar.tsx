@@ -122,7 +122,7 @@ const GROUPS: Tool[][] = [
       run: (e) => chain(e).toggleBlockquote().run(),
     },
     {
-      label: "Imagem",
+      label: "Imagem ou vídeo",
       icon: <Icon name="image" />,
       active: () => false,
       run: (e) => pickImages(e.view),

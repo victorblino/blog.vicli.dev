@@ -2,7 +2,8 @@
   position: relative;
 }
 
-.uploading img {
+.uploading img,
+.uploading video {
   opacity: 0.5;
 }
 
