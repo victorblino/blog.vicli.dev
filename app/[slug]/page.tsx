@@ -1,3 +1,4 @@
+import { PostToc } from "@/components/post-toc/post-toc";
 import { Prose } from "@/components/prose/prose";
 import { longDate } from "@/lib/dates";
 import { readingTime } from "@/lib/drafts";
@@ -114,18 +115,7 @@ export default async function PostPage({ params }: Props) {
           </ul>
         )}
       </header>
-      {toc.length > 1 && (
-        <nav className={styles.toc} aria-labelledby="toc-title">
-          <h2 id="toc-title">Neste post</h2>
-          <ol>
-            {toc.map((item) => (
-              <li key={item.id} data-level={item.level}>
-                <a href={`#${item.id}`}>{item.text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
+      <PostToc items={toc} />
       <Prose html={html} />
       {(prev || next) && (
         <nav className={styles.pager} aria-label="Anterior / Próximo">

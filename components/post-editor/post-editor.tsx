@@ -8,6 +8,7 @@ import { Field } from "@/components/field/field";
 import { Icon } from "@/components/icon/icon";
 import { Notice } from "@/components/notice/notice";
 import { PostBody } from "@/components/post-body/post-body";
+import { PostToc } from "@/components/post-toc/post-toc";
 import { SignIn } from "@/components/sign-in/sign-in";
 import { TagInput } from "@/components/tag-input/tag-input";
 import { authClient } from "@/lib/auth-client";
@@ -23,6 +24,7 @@ import {
   type Draft,
   type SlugError,
 } from "@/lib/drafts";
+import { tableOfContents } from "@/lib/post-html";
 import { isUploading, subscribe } from "@/lib/uploads";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import type { Editor } from "@tiptap/react";
@@ -491,6 +493,14 @@ export function PostEditor({ id }: Readonly<{ id: string }>) {
             onChange={(tags) => change({ tags })}
           />
         </header>
+        <PostToc
+          items={tableOfContents(draft.html)}
+          onSelect={(index) =>
+            editorRef.current?.view.dom
+              .querySelectorAll("h2, h3")
+              [index]?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+        />
         <PostBody
           key={bodyKey}
           html={draft.html}

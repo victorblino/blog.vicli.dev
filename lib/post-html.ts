@@ -52,6 +52,8 @@ function addHeadingIds(html: string) {
   return { html: result, toc };
 }
 
+export const tableOfContents = (html: string) => addHeadingIds(html).toc;
+
 export const renderPostHtml = (html: string) =>
   addHeadingIds(highlightCode(html));
 
