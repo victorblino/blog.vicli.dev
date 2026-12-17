@@ -6,6 +6,7 @@ import {
   imageFiles,
   insertImages,
 } from "@/components/body-upload/body-upload";
+import { EditorBubble } from "@/components/editor-bubble/editor-bubble";
 import { EditorToolbar } from "@/components/editor-toolbar/editor-toolbar";
 import prose from "@/components/prose/prose.module.css";
 import {
@@ -38,6 +39,7 @@ export function PostBody({
   editorRef,
 }: Readonly<PostBodyProps>) {
   const [menu, setMenu] = useState<SlashState | null>(null);
+  const [linking, setLinking] = useState(false);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -96,7 +98,20 @@ export function PostBody({
 
   return (
     <>
-      {editor && <EditorToolbar editor={editor} />}
+      {editor && (
+        <>
+          <EditorToolbar
+            editor={editor}
+            linking={linking}
+            onLink={() => setLinking(!linking)}
+          />
+          <EditorBubble
+            editor={editor}
+            linking={linking}
+            onLinking={setLinking}
+          />
+        </>
+      )}
       <EditorContent editor={editor} />
       {menu && <SlashMenu state={menu} />}
     </>

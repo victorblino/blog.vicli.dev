@@ -14,17 +14,17 @@ import { SearchIcon } from "@/components/tiptap/icons/search-icon";
 import { SubscriptIcon } from "@/components/tiptap/icons/subscript-icon";
 import { SuperscriptIcon } from "@/components/tiptap/icons/superscript-icon";
 import { useEditorState, type Editor } from "@tiptap/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styles from "./editor-toolbar.module.css";
 
-type Tool = {
+export type Tool = {
   label: string;
   icon: React.ReactNode;
   active: (editor: Editor) => boolean;
   run: (editor: Editor) => void;
 };
 
-const chain = (editor: Editor) => editor.chain().focus();
+export const chain = (editor: Editor) => editor.chain().focus();
 
 const align = (label: string, value: string, icon: React.ReactNode): Tool => ({
   label,
@@ -32,6 +32,39 @@ const align = (label: string, value: string, icon: React.ReactNode): Tool => ({
   active: (e) => e.isActive({ textAlign: value }),
   run: (e) => chain(e).toggleTextAlign(value).run(),
 });
+
+export const MARKS: Tool[] = [
+  {
+    label: "Negrito",
+    icon: <Icon name="bold" />,
+    active: (e) => e.isActive("bold"),
+    run: (e) => chain(e).toggleBold().run(),
+  },
+  {
+    label: "Itálico",
+    icon: <Icon name="italic" />,
+    active: (e) => e.isActive("italic"),
+    run: (e) => chain(e).toggleItalic().run(),
+  },
+  {
+    label: "Tachado",
+    icon: <Icon name="strikethrough" />,
+    active: (e) => e.isActive("strike"),
+    run: (e) => chain(e).toggleStrike().run(),
+  },
+  {
+    label: "Código",
+    icon: <Icon name="code" />,
+    active: (e) => e.isActive("code"),
+    run: (e) => chain(e).toggleCode().run(),
+  },
+  {
+    label: "Marca-texto",
+    icon: <HighlighterIcon />,
+    active: (e) => e.isActive("highlight"),
+    run: (e) => chain(e).toggleHighlight().run(),
+  },
+];
 
 const GROUPS: Tool[][] = [
   [
@@ -48,38 +81,7 @@ const GROUPS: Tool[][] = [
       run: (e) => chain(e).toggleHeading({ level: 3 }).run(),
     },
   ],
-  [
-    {
-      label: "Negrito",
-      icon: <Icon name="bold" />,
-      active: (e) => e.isActive("bold"),
-      run: (e) => chain(e).toggleBold().run(),
-    },
-    {
-      label: "Itálico",
-      icon: <Icon name="italic" />,
-      active: (e) => e.isActive("italic"),
-      run: (e) => chain(e).toggleItalic().run(),
-    },
-    {
-      label: "Tachado",
-      icon: <Icon name="strikethrough" />,
-      active: (e) => e.isActive("strike"),
-      run: (e) => chain(e).toggleStrike().run(),
-    },
-    {
-      label: "Código",
-      icon: <Icon name="code" />,
-      active: (e) => e.isActive("code"),
-      run: (e) => chain(e).toggleCode().run(),
-    },
-    {
-      label: "Marca-texto",
-      icon: <HighlighterIcon />,
-      active: (e) => e.isActive("highlight"),
-      run: (e) => chain(e).toggleHighlight().run(),
-    },
-  ],
+  MARKS,
   [
     {
       label: "Sobrescrito",
@@ -128,13 +130,20 @@ const GROUPS: Tool[][] = [
   ],
 ];
 
-const keepSelection = (event: React.MouseEvent) => event.preventDefault();
+export const keepSelection = (event: React.MouseEvent) =>
+  event.preventDefault();
 
-const withScheme = (url: string) =>
-  /^([a-z][\w+.-]*:|[/#])/i.test(url) ? url : `https://${url}`;
+type EditorToolbarProps = {
+  editor: Editor;
+  linking: boolean;
+  onLink: () => void;
+};
 
-export function EditorToolbar({ editor }: Readonly<{ editor: Editor }>) {
-  const [href, setHref] = useState<string | null>(null);
+export function EditorToolbar({
+  editor,
+  linking,
+  onLink,
+}: Readonly<EditorToolbarProps>) {
   const [searching, setSearching] = useState(false);
   const [search, setSearch] = useState("");
   const [replacement, setReplacement] = useState("");
@@ -147,37 +156,6 @@ export function EditorToolbar({ editor }: Readonly<{ editor: Editor }>) {
       current: editor.storage.findAndReplace.currentIndex,
     }),
   });
-
-  useEffect(() => {
-    const dom = editor.view.dom;
-    function onKeyDown(event: KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setHref(editor.getAttributes("link").href ?? "");
-      }
-    }
-    dom.addEventListener("keydown", onKeyDown);
-    return () => dom.removeEventListener("keydown", onKeyDown);
-  }, [editor]);
-
-  function applyLink() {
-    const text = href?.trim();
-    const url = text && withScheme(text);
-    setHref(null);
-    if (!url) {
-      chain(editor).extendMarkRange("link").unsetLink().run();
-    } else if (editor.state.selection.empty && !editor.isActive("link")) {
-      chain(editor)
-        .insertContent({
-          type: "text",
-          text,
-          marks: [{ type: "link", attrs: { href: url } }],
-        })
-        .run();
-    } else {
-      chain(editor).extendMarkRange("link").setLink({ href: url }).run();
-    }
-  }
 
   function toggleSearch() {
     if (searching) {
@@ -212,15 +190,9 @@ export function EditorToolbar({ editor }: Readonly<{ editor: Editor }>) {
               className={styles.tool}
               aria-label="Link (Ctrl+K)"
               title="Link (Ctrl+K)"
-              aria-pressed={state.link || href !== null}
+              aria-pressed={state.link || linking}
               onMouseDown={keepSelection}
-              onClick={() =>
-                setHref(
-                  href === null
-                    ? (editor.getAttributes("link").href ?? "")
-                    : null,
-                )
-              }
+              onClick={onLink}
             >
               <Icon name="link" />
             </Button>
@@ -239,26 +211,6 @@ export function EditorToolbar({ editor }: Readonly<{ editor: Editor }>) {
           <SearchIcon />
         </Button>
       </div>
-      {href !== null && (
-        <input
-          className={styles.input}
-          type="url"
-          aria-label="Endereço do link"
-          placeholder="https://… (vazio remove o link)"
-          value={href}
-          autoFocus
-          onChange={(event) => setHref(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") {
-              event.preventDefault();
-              applyLink();
-            } else if (event.key === "Escape") {
-              setHref(null);
-              editor.commands.focus();
-            }
-          }}
-        />
-      )}
       {searching && (
         <div className={styles.search}>
           <input
